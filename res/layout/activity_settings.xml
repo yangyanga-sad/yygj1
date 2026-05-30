@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/activity_settings.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootSettings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:paddingHorizontal="@dimen/page_padding_h"
+    android:paddingVertical="@dimen/page_padding_v">
+
+    <!-- 顶栏：返回按钮 + 标题 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBack"
+        style="@style/Widget.WallpaperStore.Button.Outline"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/btn_height_secondary"
+        android:text="@string/btn_back"
+        android:drawableStart="@drawable/ic_back"
+        android:drawablePadding="@dimen/spacing_sm"
+        app:iconGravity="textStart"
+        app:iconTint="@color/text_primary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSettingsTitle"
+        style="@style/TextAppearance.WallpaperStore.PageTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_title"
+        app:layout_constraintBottom_toBottomOf="@+id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnBack" />
+
+    <!-- 设置列表卡片 -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSettingsList"
+        style="@style/Widget.WallpaperStore.Card"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_xl"
+        app:cardCornerRadius="@dimen/card_radius"
+        app:layout_constraintBottom_toTopOf="@+id/tvFooterCopyright"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvSettingsTitle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- 许可信息 -->
+            <RelativeLayout
+                style="@style/Widget.WallpaperStore.SettingItem"
+                android:id="@+id/itemLicenseInfo">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true">
+
+                    <TextView
+                        android:id="@+id/tvLicenseInfo"
+                        style="@style/TextAppearance.WallpaperStore.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/setting_license_info"
+                        android:textSize="@dimen/text_setting_title" />
+
+                    <TextView
+                        android:id="@+id/tvLicenseDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/license_detail"
+                        android:textColor="@color/text_hint"
+                        android:textSize="@dimen/text_setting_desc"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/setting_divider_height"
+                android:background="@color/divider"
+                android:layout_marginStart="@dimen/setting_item_padding_h"
+                android:layout_marginEnd="@dimen/setting_item_padding_h" />
+
+            <!-- 清除缓存 -->
+            <RelativeLayout
+                style="@style/Widget.WallpaperStore.SettingItem"
+                android:id="@+id/itemClearCache"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true">
+
+                    <TextView
+                        android:id="@+id/tvClearCacheLabel"
+                        style="@style/TextAppearance.WallpaperStore.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_clear_cache"
+                        android:textSize="@dimen/text_setting_title" />
+
+                    <TextView
+                        android:id="@+id/tvCacheSize"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/cache_size_hint"
+                        android:textColor="@color/text_hint"
+                        android:textSize="@dimen/text_setting_desc"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <!-- 右侧箭头 (可选) -->
+                <ImageView
+                    android:layout_width="@dimen/icon_size_md"
+                    android:layout_height="@dimen/icon_size_md"
+                    android:src="@drawable/ic_chevron_right"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:contentDescription="@null" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/setting_divider_height"
+                android:background="@color/divider"
+                android:layout_marginStart="@dimen/setting_item_padding_h"
+                android:layout_marginEnd="@dimen/setting_item_padding_h" />
+
+            <!-- 关于 / 版本号 -->
+            <RelativeLayout
+                style="@style/Widget.WallpaperStore.SettingItem"
+                android:id="@+id/itemAbout"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true">
+
+                    <TextView
+                        android:id="@+id/tvAboutLabel"
+                        style="@style/TextAppearance.WallpaperStore.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/btn_about"
+                        android:textSize="@dimen/text_setting_title" />
+
+                    <TextView
+                        android:id="@+id/tvAboutVersion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/about_version"
+                        android:textColor="@color/text_hint"
+                        android:textSize="@dimen/text_setting_desc"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <!-- 右侧箭头 (可选) -->
+                <ImageView
+                    android:layout_width="@dimen/icon_size_md"
+                    android:layout_height="@dimen/icon_size_md"
+                    android:src="@drawable/ic_chevron_right"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:contentDescription="@null" />
+            </RelativeLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 底部版权信息 -->
+    <TextView
+        android:id="@+id/tvFooterCopyright"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/about_copyright"
+        android:textColor="@color/text_hint"
+        android:textSize="@dimen/text_caption"
+        android:layout_marginTop="@dimen/spacing_lg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

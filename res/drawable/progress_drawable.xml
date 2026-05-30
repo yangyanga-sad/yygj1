@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/progress_drawable.xml -->
+<!-- ProgressBar 自定义样式: 深色轨道 + 主色填充 + 圆角 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 轨道背景 (track) – id=background 固定写法 -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="#40FFFFFF" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+
+    <!-- 进度填充 (progress) – id=progress 固定写法，scaleWidthClip 控制缩放模式 -->
+    <item android:id="@android:id/progress"
+        android:clip="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary" />
+            <corners android:radius="3dp" />
+        </shape>
+    </item>
+</layer-list>

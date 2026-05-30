@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========== App Branding ========== -->
+    <string name="app_name">埃安壁纸</string>
+    <string name="brand_name">Wallpaper Store</string>
+    <string name="brand_subtitle">车机专属壁纸商店</string>
+
+    <!-- ========== Activation Page ========== -->
+    <string name="activation_title">激活</string>
+    <string name="activation_hint">请输入激活码</string>
+    <string name="license_hint">激活码</string>
+    <string name="btn_activate">激活</string>
+    <string name="shell_ready">就绪</string>
+    <string name="activating">正在激活…</string>
+    <string name="err_integrity">完整性校验失败</string>
+    <string name="err_network">网络连接异常</string>
+    <string name="err_invalid_code">无效的激活码</string>
+    <string name="device_info_prefix">设备：</string>
+    <string name="version_label">v1.0.0 · 轻量版</string>
+
+    <!-- ========== Main Store Page ========== -->
+    <string name="wallpaper_store_title">埃安壁纸</string>
+    <string name="wallpaper_store_subtitle">精选高清壁纸，点亮你的座舱</string>
+
+    <!-- Tabs -->
+    <string name="tab_dynamic">动态壁纸</string>
+    <string name="tab_static">静态壁纸</string>
+
+    <!-- Apply Bar -->
+    <string name="btn_apply">应用</string>
+    <string name="apply_success">已设为桌面壁纸</string>
+    <string name="apply_progressing">正在应用…</string>
+    <string name="apply_none_selected">请先选择一张壁纸</string>
+    <string name="apply_failed">应用失败，请重试</string>
+    <string name="selected_wallpaper_format">%s 已选中</string>
+
+    <!-- Wallpaper Card -->
+    <string name="wallpaper_name_placeholder">壁纸名称</string>
+
+    <!-- ========== Settings Page ========== -->
+    <string name="settings_title">设置</string>
+    <string name="btn_back">返回</string>
+    <string name="setting_license_info">许可信息</string>
+    <string name="license_detail">已授权设备：1 台</string>
+    <string name="btn_clear_cache">清除缓存</string>
+    <string name="cache_size_hint">当前缓存：128 MB</string>
+    <string name="btn_about">关于</string>
+    <string name="about_version">版本 v1.0.0</string>
+    <string name="about_copyright">© 2024 AION Wallpaper Store</string>
+    <string name="auto_change_title">自动更换壁纸</string>
+    <string name="auto_change_desc">每隔指定时间自动更换壁纸</string>
+    <string name="download_quality_title">下载质量</string>
+    <string name="download_quality_desc">高清 1920×1080</string>
+    <string name="change_interval_title">更换间隔</string>
+    <string name="change_interval_desc">30 分钟</string>
+
+    <!-- ========== Content Description (Accessibility) ========== -->
+    <string name="cd_settings_button">设置</string>
+    <string name="cd_back_button">返回</string>
+    <string name="cd_activate_button">激活</string>
+    <string name="cd_apply_button">应用壁纸</string>
+    <string name="cd_play_preview">预览动态壁纸</string>
+    <string name="cd_wallpaper_card">选择此壁纸</string>
+    <string name="cd_clear_cache">清除缓存</string>
+
+    <!-- ========== Card Download States ========== -->
+    <string name="download_progress_format">%d%%</string>
+    <string name="download_success_msg">已应用壁纸</string>
+    <string name="download_error_msg">下载失败</string>
+    <string name="download_retry">重试</string>
+
+    <!-- ========== Empty States / Placeholders ========== -->
+    <string name="empty_no_wallpapers">暂无壁纸</string>
+    <string name="empty_network_error">加载失败，点击重试</string>
+</resources>

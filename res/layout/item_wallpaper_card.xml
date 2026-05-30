@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/item_wallpaper_card.xml -->
+<!--
+    单张壁纸大卡 – RecyclerView item，动态/静态共用
+
+    ========== 状态机 ==========
+    空闲(idle):   overlaySelected/ivCheckBadge 隐藏 | progressLayout 隐藏 | statusOverlay 隐藏
+    选中(selected): overlaySelected/ivCheckBadge 显示 | 其余同空闲
+    下载中(downloading): progressLayout 显示(GONE→VISIBLE) | statusOverlay 隐藏
+    成功(success): statusOverlay 显示 + ic_download_success + "已应用壁纸"
+    失败(error):   statusOverlay 显示 + ic_download_error + "下载失败" + 重试按钮
+
+    ========== View ID ==========
+    ivCover          — 封面大图
+    overlaySelected   — 选中描边遮罩
+    ivCheckBadge      — 右下角勾标
+    ivPlayBadge       — 动态播放角标(右上)
+    progressLayout    — 下载进度条容器 (GONE 默认)
+        progressBar     — ProgressBar
+        tvDownloadPercent — 百分比文字
+    statusOverlay     — 成功/失败遮罩容器 (GONE 默认)
+        ivStatusIcon     — 成功勾 / 错误叉 图标
+        tvStatusMessage  — "已应用壁纸" / "下载失败"
+        btnRetry         — 重试按钮 (仅失败态显示)
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardWallpaper"
+    style="@style/Widget.WallpaperStore.Card"
+    android:layout_width="@dimen/card_width"
+    android:layout_height="@dimen/card_height"
+    android:foreground="?attr/selectableItemBackground"
+    android:focusable="true"
+    android:clickable="true"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:strokeWidth="0dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="true">
+
+        <!-- ==================== 底层：封面图 ==================== -->
+        <ImageView
+            android:id="@+id/ivCover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/cd_wallpaper_card"
+            tools:background="@drawable/bg_wallpaper_blue" />
+
+        <!-- ==================== 选中层：描边 + 勾 ==================== -->
+        <!-- 选中态描边遮罩 (默认隐藏) -->
+        <View
+            android:id="@+id/overlaySelected"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_card_selected"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+
+        <!-- 右下角选中勾 -->
+        <ImageView
+            android:id="@+id/ivCheckBadge"
+            android:layout_width="@dimen/check_badge_size"
+            android:layout_height="@dimen/check_badge_size"
+            android:src="@drawable/ic_check_selected"
+            android:contentDescription="@null"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/spacing_sm"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+
+        <!-- 右上角动态壁纸播放角标 (默认隐藏，动态列表可见) -->
+        <ImageView
+            android:id="@+id/ivPlayBadge"
+            android:layout_width="@dimen/play_badge_size"
+            android:layout_height="@dimen/play_badge_size"
+            android:src="@drawable/ic_play_badge"
+            android:contentDescription="@string/cd_play_preview"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/spacing_sm"
+            android:visibility="gone" />
+
+        <!-- ==================== 下载进度条层 ====================
+             点击下载后 VISIBLE，下载完成/取消后 GONE
+             包含底部渐变暗底 + 进度条 + 百分比文字 -->
+        <LinearLayout
+            android:id="@+id/progressLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@drawable/bg_overlay_progress"
+            android:gravity="bottom"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_lg"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- 弹性空间把进度条推到底部 -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- 进度条 + 百分比 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_toStartOf="@+id/tvDownloadPercent"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:max="100"
+                    android:progress="45"
+                    android:progressDrawable="@drawable/progress_drawable"
+                    tools:progress="65" />
+
+                <!-- 百分比文字 -->
+                <TextView
+                    android:id="@+id/tvDownloadPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_caption"
+                    android:fontFamily="sans-serif-medium"
+                    tools:text="65%"
+                    android:includeFontPadding="false" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <!-- ==================== 结果提示层（成功/失败）====================
+             下载完成后 VISIBLE，3秒自动消失或用户点击其他区域时 GONE
+             居中图标 + 底部文字 -->
+        <LinearLayout
+            android:id="@+id/statusOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="@dimen/spacing_lg"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- 状态图标 (成功勾 / 错误叉) – 由代码动态切换 src -->
+            <ImageView
+                android:id="@+id/ivStatusIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@null"
+                tools:src="@drawable/ic_download_success" />
+
+            <!-- 状态文字："已应用壁纸" / "下载失败" -->
+            <TextView
+                android:id="@+id/tvStatusMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/text_body"
+                android:fontFamily="sans-serif-medium"
+                android:shadowColor="#80000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                tools:text="已应用壁纸" />
+
+            <!-- 重试按钮 (仅失败态显示) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetry"
+                style="@style/Widget.WallpaperStore.Button.Outline"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/download_retry"
+                android:textSize="14sp"
+                android:minWidth="100dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

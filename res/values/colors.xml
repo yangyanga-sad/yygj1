@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========== Dark Car Theme Palette ========== -->
+    <color name="bg_primary">#1A1D24</color>
+    <color name="bg_card">#252932</color>
+    <color name="bg_card_hover">#2B303C</color>
+    <color name="bg_surface">#1E2229</color>
+    <color name="bg_elevated">#282D38</color>
+
+    <!-- Primary: 雾蓝 -->
+    <color name="primary">#6B9BD1</color>
+    <color name="primary_dark">#4E82BA</color>
+    <color name="primary_light">#8BB5E3</color>
+
+    <!-- Secondary: 青绿 -->
+    <color name="secondary">#7EB8AE</color>
+    <color name="secondary_dark">#60998F</color>
+    <color name="secondary_light">#9DD0C7</color>
+
+    <!-- Text & Content -->
+    <color name="text_primary">#E8ECF1</color>
+    <color name="text_secondary">#9AA0AD</color>
+    <color name="text_hint">#5E6573</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_disabled">#454C59</color>
+
+    <!-- Borders & Dividers -->
+    <color name="border_subtle">#333844</color>
+    <color name="border_focus">#6B9BD1</color>
+    <color name="border_selected">#6B9BD1</color>
+    <color name="divider">#2A2F3A</color>
+
+    <!-- States & Feedback -->
+    <color name="overlay_dim">#80000000</color>
+    <color name="overlay_light">#1FFFFFFF</color>
+    <color name="apply_bar_bg">#1E2229</color>
+    <color name="apply_bar_bg_active">#252932</color>
+    <color name="success">#7EB8AE</color>
+    <color name="error">#D16B7B</color>
+    <color name="warning">#D1B76B</color>
+
+    <!-- Tab / Toggle -->
+    <color name="tab_unselected_bg">#252932</color>
+    <color name="tab_selected_bg">#6B9BD1</color>
+    <color name="tab_text_unselected">#9AA0AD</color>
+    <color name="tab_text_selected">#FFFFFF</color>
+
+    <!-- Input Field -->
+    <color name="input_bg">#252932</color>
+    <color name="input_border_default">#3A404D</color>
+    <color name="input_border_focused">#6B9BD1</color>
+    <color name="input_border_error">#D16B7B</color>
+
+    <!-- Card Selection -->
+    <color name="card_selected_stroke">#6B9BD1</color>
+    <color name="card_selected_overlay">#1A6B9BD1</color>
+
+    <!-- Ripple for dark theme -->
+    <color name="ripple_light">#20FFFFFF</color>
+    <color name="ripple_dark">#10FFFFFF</color>
+</resources>

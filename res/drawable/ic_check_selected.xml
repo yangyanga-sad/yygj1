@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <!-- Selected Check Badge Circle -->
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M14,14m-13,13a13,13 0,1 1,26 0a13,13 0,1 1,-26 0"/>
+    <!-- Check Mark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.5,14.2L12.3,18L19.5,10.5"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+</vector>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/activity_activation.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootActivation"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:paddingHorizontal="@dimen/page_padding_h"
+    android:paddingVertical="@dimen/page_padding_v">
+
+    <!-- Brand Icon (rounded square) -->
+    <FrameLayout
+        android:id="@+id/brandIconContainer"
+        android:layout_width="@dimen/brand_icon_size"
+        android:layout_height="@dimen/brand_icon_size"
+        android:background="@drawable/bg_card_normal"
+        app:layout_constraintBottom_toTopOf="@+id/tvBrandName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        android:clipToPadding="true"
+        android:foregroundGravity="center">
+
+        <!-- App icon placeholder – replace with your real vector/logo -->
+        <View
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:background="@color/primary" />
+
+    </FrameLayout>
+
+    <!-- Brand Name -->
+    <TextView
+        android:id="@+id/tvBrandName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/brand_name"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_brand"
+        android:fontFamily="sans-serif-medium"
+        app:layout_constraintBottom_toTopOf="@+id/tvBrandSubtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/brandIconContainer"
+        android:layout_marginTop="@dimen/spacing_lg" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/tvBrandSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/brand_subtitle"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_body"
+        app:layout_constraintBottom_toTopOf="@+id/inputLicenseContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvBrandName"
+        android:layout_marginTop="@dimen/spacing_xs" />
+
+    <!-- License Code Input -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/inputLicenseContainer"
+        style="@style/Widget.WallpaperStore.TextInput"
+        android:layout_width="@dimen/input_width_max"
+        android:layout_height="@dimen/input_height"
+        android:hint="@string/activation_hint"
+        app:layout_constraintBottom_toTopOf="@+id/btnActivate"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvBrandSubtitle"
+        android:layout_marginTop="@dimen/spacing_xxl">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etLicense"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:inputType="text|textCapCharacters"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textSize="@dimen/text_hint" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Activate Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnActivate"
+        style="@style/Widget.WallpaperStore.Button"
+        android:layout_width="@dimen/input_width_max"
+        android:layout_height="@dimen/btn_height_primary"
+        android:text="@string/btn_activate"
+        app:layout_constraintBottom_toTopOf="@+id/tvStatus"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/inputLicenseContainer"
+        android:layout_marginTop="@dimen/spacing_lg" />
+
+    <!-- Status / Error Message -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_hint"
+        android:textSize="@dimen/text_caption"
+        tools:text="正在验证…"
+        app:layout_constraintBottom_toTopOf="@+id/tvDevice"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnActivate"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Device Info -->
+    <TextView
+        android:id="@+id/tvDevice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/version_label"
+        android:textColor="@color/text_hint"
+        android:textSize="@dimen/text_caption"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvStatus"
+        android:layout_marginTop="@dimen/spacing_xl" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

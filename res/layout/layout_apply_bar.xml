@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/layout_apply_bar.xml -->
+<!-- 底部「应用」操作条 – 通过 <include> 引入 activity_main 或 fragment 中使用 -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/applyBar"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/apply_bar_height"
+    android:background="@color/apply_bar_bg"
+    android:elevation="@dimen/elevation_apply_bar"
+    android:paddingHorizontal="@dimen/page_padding_h"
+    android:paddingVertical="@dimen/spacing_md">
+
+    <!-- 选中壁纸缩略图预览 -->
+    <FrameLayout
+        android:id="@+id/ivSelectedPreview"
+        android:layout_width="@dimen/apply_bar_preview_size"
+        android:layout_height="@dimen/apply_bar_preview_size"
+        android:background="@drawable/bg_card_normal"
+        android:foregroundGravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:clipToPadding="true"
+        android:alpha="0.4"
+        tools:background="@drawable/bg_wallpaper_blue">
+
+        <!-- 预览图内部由代码动态设置 ImageView / Glide 加载 -->
+
+    </FrameLayout>
+
+    <!-- 选中壁纸名称 -->
+    <TextView
+        android:id="@+id/tvSelectedTitle"
+        style="@style/TextAppearance.WallpaperStore.ApplyTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnApply"
+        app:layout_constraintStart_toEndOf="@+id/ivSelectedPreview"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="蓝色渐变" />
+
+    <!-- 应用按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnApply"
+        style="@style/Widget.WallpaperStore.Button"
+        android:layout_width="@dimen/apply_bar_btn_width"
+        android:layout_height="@dimen/apply_bar_btn_height"
+        android:enabled="false"
+        android:text="@string/btn_apply"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 应用状态 / 结果提示 (默认隐藏) -->
+    <TextView
+        android:id="@+id/tvApplyStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/success"
+        android:textSize="@dimen/text_caption"
+        android:textAlignment="center"
+        android:maxLines="2"
+        android:visibility="gone"
+        tools:visibility="visible"
+        tools:text="已设为桌面壁纸"
+        app:layout_constraintBottom_toTopOf="@+id/tvSelectedTitle"
+        app:layout_constraintEnd_toEndOf="@+id/tvSelectedTitle"
+        app:layout_constraintStart_toStartOf="@+id/tvSelectedTitle"
+        tools:ignore="MissingConstraints" />
+</androidx.constraintlayout.widget.ConstraintLayout>
